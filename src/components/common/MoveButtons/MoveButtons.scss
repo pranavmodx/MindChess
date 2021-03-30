@@ -1,0 +1,17 @@
+.move-button {
+  .btn {
+    padding: 8px;
+    font-size: 16px;
+  }
+  .highlight {
+    color: green;
+  }
+}
+
+@media (max-width: 768px) {
+  .move-button {
+    .btn {
+      padding: 6px;
+    }
+  }
+}

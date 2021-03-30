@@ -1,0 +1,35 @@
+.gamestatus {
+	text-align: center;
+
+	.status-main {
+		margin-bottom: 10px; 
+		font-weight: 400;
+		font-size: 22px;
+	}
+
+	.status-winner {
+		font-weight: 500;
+		font-size: 20px;
+	}
+
+	.status-move {
+		font-weight: 400;
+		font-size: 18px;
+	}
+}
+
+@media (max-width: 500px) {
+	.gamestatus {	
+		.status-main { 
+			font-size: 20px;
+		}
+	
+		.status-winner {
+			font-size: 18px;
+		}
+	
+		.status-move {
+			font-size: 16px;
+		}
+	}	
+}

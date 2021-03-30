@@ -1,0 +1,52 @@
+.navbar {
+  text-align: center;
+  box-shadow: 10px 2px 5px #ddd;
+  z-index: 1;
+
+  .nav-brand {
+    font-size: 48px;
+    margin-top: 10px;
+    font-weight: 300;
+
+    .brand-icon {
+      height: 48px;
+      width: 48px;
+      display: inline-block;
+      background-image: url("../../../assets/strategy.png");
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+    }
+  }
+
+  // border-bottom: 2px solid #ddd;
+  // height: 80px;
+}
+
+@media (max-width: 768px) {
+  .navbar {  
+    .nav-brand {
+      font-size: 40px;
+      margin-top: 10px;
+  
+      .brand-icon {
+        height: 40px;
+        width: 40px;
+      }
+    }
+  }
+}
+
+@media (max-width: 500px) {
+  .navbar {  
+    .nav-brand {
+      font-size: 36px;
+      margin-top: 5px;
+  
+      .brand-icon {
+        height: 36px;
+        width: 36px;
+      }
+    }
+  }
+}

@@ -1,25 +1,50 @@
-import logo from './logo.svg';
-import './App.css';
+import React from "react";
+import { BrowserRouter as Router, Route, Switch } from "react-router-dom";
 
-function App() {
+import GameState from "./context/game/GameState";
+import HumanGameState from "./context/humanGame/HumanGameState";
+import P2PState from "./context/P2P/P2PState";
+import SettingsState from "./context/settings/SettingsState";
+import CounterState from "./context/counter/CounterState";
+
+import Navbar from "./components/common/Navbar/Navbar";
+import Footer from "./components/common/Footer/Footer";
+
+import Home from "./pages/Home/Home";
+import PlayAgainstFriend from "./pages/PlayAgainstHuman/PlayAgainstFriend";
+import NotFound from "./pages/NotFound/NotFound";
+
+import "./App.scss";
+
+import { Toaster } from "react-hot-toast";
+
+const App = () => {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <div className="App">
+        <Navbar />
+        <Switch>
+          <GameState>
+            <SettingsState>
+              <CounterState>
+                <Route exact path="/" component={Home} />
+                <Route exact path="/play/friend">
+                  <HumanGameState>
+                    <P2PState>
+                      <PlayAgainstFriend />
+                    </P2PState>
+                  </HumanGameState>
+                </Route>
+              </CounterState>
+            </SettingsState>
+          </GameState>
+          <Route component={NotFound} />
+        </Switch>
+        <Footer />
+        <Toaster position="bottom-center" />
+      </div>
+    </Router>
   );
-}
+};
 
 export default App;

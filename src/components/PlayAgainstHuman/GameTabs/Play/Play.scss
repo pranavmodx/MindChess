@@ -1,0 +1,124 @@
+.play {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 20px;
+
+  .container-input {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 40px;
+    padding-top: 60px;
+    height: 20px;
+
+    input {
+      padding: 8px;
+      margin-right: 10px;
+      font-size: 18px;
+    }
+
+    .btn {
+      font-size: 18px;
+      padding: 10px;
+      width: max-content;
+    }
+  }
+
+  .play-buttons {
+    display: flex;
+    flex-direction: row;
+    padding: 10px;
+
+    .btn {
+      padding: 10px;
+      font-size: 22px;
+    }
+  }
+
+  .moves-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    margin-top: 40px;
+  }
+
+  .offer {
+    .btn {
+      font-size: 20px;
+      padding: 10px 15px;
+      width: 50px;
+    }
+  }
+
+  .submit {
+    .btn {
+      font-size: 20px;
+      padding: 10px;
+      width: max-content;
+    }
+  }
+  
+  .export-pgn {
+    .btn-lg {
+      padding: 10px 15px;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .play {
+    .container-input {
+      padding-left: 50px;
+      input {
+        padding: 5px;
+        font-size: 18px;
+      }
+      .btn {
+        font-size: 18px;
+        padding: 10px 10px;
+      }
+    }
+    
+    .moves-grid {
+      margin-top: 40px;
+    }
+
+    .play-buttons {
+      padding: 10px;
+
+      .btn {
+        padding: 10px;
+        font-size: 18px;
+      }
+    }
+  }
+}
+
+@media (max-width: 500px) {
+  .play {
+    .container-input {
+      padding-left: 50px;
+      input {
+        padding: 5px;
+        font-size: 18px;
+      }
+      .btn {
+        font-size: 18px;
+        padding: 10px;
+      }
+    }
+
+    .moves-grid {
+      margin-top: 40px;
+    }
+
+    .play-buttons {
+      padding: 10px;
+
+      .btn {
+        padding: 10px;
+        font-size: 18px;
+      }
+    }
+  }
+}
