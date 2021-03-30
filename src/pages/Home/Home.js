@@ -149,7 +149,7 @@ const Home = () => {
 
         <p className="lead-sm center mb-2">
           This app is completely free and open source. If you found it useful,
-          consider{" "}
+          please consider{" "}
           <a
             href="https://www.buymeacoffee.com/pranavmodx"
             target="_blank"
