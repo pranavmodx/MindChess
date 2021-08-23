@@ -88,15 +88,16 @@
         align-items: center;
       }
 
-      .lead-sm {
-        font-size: 15px;
-        padding: 0;
-      }
-
       .sub-heading {
         font-size: 18px;
       }
     }
+  }
+
+  .lead-sm {
+    font-size: 15px;
+    padding: 0;
+    font-weight: 300;
   }
 
   .center {

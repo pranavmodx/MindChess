@@ -63,7 +63,13 @@ const Lobby = () => {
       setAllCounters({ timesToShow, timesAllowed });
       setStartGame(true);
     } else {
-      console.log("wait till peer connects");
+      toast.dismiss();
+      toast.error("Please wait for your opponent to join.", {
+        duration: 2000,
+        style: {
+          marginBottom: "60px",
+        },
+      });
     }
   };
 
@@ -121,8 +127,7 @@ const Lobby = () => {
               </tbody>
             </table>
             <h3 className="text mt-3 flex-row game-code">
-              <strong>Game Code</strong> : {gameCode}{" "}
-              &nbsp;
+              <strong>Game Code</strong> : {gameCode} &nbsp;
               <CopyToClipboard
                 text={gameCode}
                 onCopy={() => {
@@ -145,9 +150,8 @@ const Lobby = () => {
             <button
               className="btn"
               onClick={handleStartGame}
-              disabled={
-                isHost ? (oppPeerObj ? startGame : true) : !receivedSettings
-              }
+              disabled={false}
+              // isHost ? (oppPeerObj ? startGame : true) : !receivedSettings
             >
               Start Game
             </button>
