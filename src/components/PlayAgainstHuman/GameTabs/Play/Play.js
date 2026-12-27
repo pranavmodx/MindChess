@@ -94,12 +94,18 @@ const Play = () => {
   const handleGameStatus = () => {
     const { main, reason } = chessClient.getStatus();
 
-    let newStatus = { ...gameStatus };
+    // Moving also declines any draw or takeback offer still pending
+    let newStatus = {
+      ...gameStatus,
+      main,
+      reason,
+      drawOffered: false,
+      takebackRequested: false,
+    };
 
-    newStatus.main = main;
-    newStatus.reason = reason;
-
-    if (gameIsOver) newStatus.winner = main.split(" ")[0];
+    // "White Won" -> "White", "Draw" -> "Draw"
+    if (main !== "New Game" && main !== "Active Game")
+      newStatus.winner = main.split(" ")[0];
 
     setGameStatus(newStatus);
     sendGameStatus(newStatus);
@@ -162,14 +168,11 @@ const Play = () => {
 
         setToggleShowLegalMoves(false);
 
-        // auto decline draw and takeback offers
-        let newStatus = { ...gameStatus };
-        newStatus.drawOffered = false;
-        newStatus.takebackRequested = false;
-        setGameStatus(newStatus);
-        sendSignal(SIGNAL_TYPES.DRAW_OFFER_DECLINED);
-        sendSignal(SIGNAL_TYPES.TAKEBACK_REQUEST_DECLINED);
-        sendGameStatus(newStatus);
+        // Tell the opponent only if they actually made an offer
+        if (gameStatus.drawOffered && !offerDraw)
+          sendSignal(SIGNAL_TYPES.DRAW_OFFER_DECLINED);
+        if (gameStatus.takebackRequested && !requestTakeback)
+          sendSignal(SIGNAL_TYPES.TAKEBACK_REQUEST_DECLINED);
 
         // sendMove(chessClient);
       } else handleIllegalMove();
